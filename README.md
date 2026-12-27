@@ -1,5 +1,9 @@
 # Krishna Alang Project
 
+[Open the live interactive demo](https://kevin-parekh.github.io/krishna-alang-project/) · [Browse equipment](https://kevin-parekh.github.io/krishna-alang-project/#equipment)
+
+GitHub Pages uses sample data in memory. Refreshing resets the demo. Real orders, customer records and email require the Node.js server. Rebuild the static demo with `npm run build:pages` and publish the `docs` folder from the main branch.
+
 A ship recycling website and B2B marketplace for Alang, Gujarat. Buyers can follow a vessel, inspect recovered equipment, request a quote or reserve stock for payment on collection. Staff manage vessels, yards, inventory, quotes, enquiries and private shipowner reports.
 
 ![Alang ship recycling yard, photograph by Ravi Bambhaniya, CC0](public/media/alang7.webp)
