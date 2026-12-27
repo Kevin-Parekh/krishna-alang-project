@@ -1,0 +1,7 @@
+data/
+.env
+.env.*
+.DS_Store
+node_modules/
+*.sqlite*
+local-password.txt

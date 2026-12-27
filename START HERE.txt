@@ -1,0 +1,78 @@
+Krishna Alang Project
+Krishna Parekh • Bhavnagar, Gujarat • contact@example.org
+
+Open the website
+Double-click Start Krishna Alang.command on this Mac and leave its Terminal window open.
+Alternatively run npm start from the project folder with Node.js 24 or newer.
+This project uses only built-in Node modules at runtime. There is no npm install step.
+Open http://127.0.0.1:4180/ in a browser. Opening index.html on its own will not work.
+Stop the server with Control-C in its Terminal window.
+
+Staff access
+Open http://127.0.0.1:4180/#admin or choose Staff portal in the footer.
+The first local launch creates a unique password in data/local-password.txt.
+Open that file in Finder and copy the password. No username is required.
+Protect the data folder. To change the password, stop the server, edit the password file
+to a single long, unique line of at least 12 characters and restart. Keep it private.
+The staff login expires after eight hours or a server restart.
+
+Demonstrate the sale
+1. Under Vessels, filter by Singapore and open MV Saffron.
+2. Read the recovery timeline. Open the linked 250 kVA generator, L102.
+3. Add it to the basket. Select Order for collection to reserve it at the
+   illustrative price of ₹4,85,000. No money moves. Use sample contact details.
+4. Save the private tracking link. In a separate tab, open Inbox & orders in the
+   staff portal. Open the order, confirm it, mark it ready and then collected.
+   Cancellation before collection returns the quantity to stock.
+5. To demonstrate a negotiated sale, add steel and a propeller, request a quote
+   with a delivery city and save the link. Under Inbox & orders choose Quoted,
+   set the final total including any agreed freight, and save a reply. Reopen the
+   buyer link to accept it. Acceptance checks and reserves stock at that time.
+   If an item has sold meanwhile, the quote cannot be accepted as-is.
+6. Use the tracker link to see the latest response. The staff Draft email action
+   opens your mail app. Staff email notifications require setup. See EMAIL SETUP.txt.
+   Staff follow up on stock interest, subscriptions and visits through the inbox.
+   Private request links grant access to the request, including quote acceptance.
+   Use the links only with the intended buyer.
+
+Make a client copy
+Copy the project without data/. Each fresh data directory starts with demonstration
+content. Site settings controls branding, contact details, the homepage, four slider
+photos and an optional video tour link. Update yards first, then vessels, then lots.
+The admin editor supports photos and public HTTPS document links. Document links
+are public. Keep private material out of the gallery and product listings.
+The Owner reports tab issues a separate private link per report. Only distribute
+each link to its intended recipient. Delete the record to invalidate the link.
+Use Testimonials for client-approved endorsements. Each example is marked fictional.
+Replace all demonstration records before switching off demo notices. Check the pricing,
+inspection dates and availability directly with the client. Public timeline edits add
+history, so use new vessel records for real ships instead of renaming a sample ship.
+A lot quantity means free stock, excluding quantities already held for orders.
+Use whole units only. For fractional tonnes publish the free quantity in kilograms.
+A price of zero designates a quote-only lot. An available lot needs an inspection date.
+The default online order option is pay on collection. There is no card or UPI gateway.
+
+Content and credits
+The opening slider contains four real photographs of Alang. A fifth is included in
+the gallery. The photography credit page at /#credits links to authors, source files
+and reuse terms. Preserve the credits and licences when reusing these photographs.
+The photos illustrate Alang and do not establish ownership of the photographed yards.
+Sample listed vessels, international ports of origin, clients, yards, prices,
+testing histories and business operations are illustrative. Product, vessel card and
+demo journal photos were generated with the built-in imagegen tool. See Image prompts.md.
+The contact details supplied for this project are the name, city and email above.
+
+
+Technical notes
+The frontend is plain HTML, CSS and JavaScript. Node.js serves a same-origin JSON API
+and uses SQLite in data/yard.sqlite. Photos uploaded by staff are in data/uploads.
+Stop the server before backing up the full data folder. Do not commit data/ to Git.
+Use npm test for an isolated test with its own temporary database.
+The self-hosted Manrope and DM Sans fonts and Lucide icons have licence files in public/.
+The default server listens only on this computer. Nothing was published online.
+Before public deployment, arrange persistent storage, TLS, backups, verified business
+data, access policies, privacy and sales terms, monitoring and abuse controls. The
+included server is designed for a single operator and one staff password per instance.
+Set a unique ADMIN_PASSWORD and an HTTPS PUBLIC_ORIGIN without a trailing slash,
+and use a trusted reverse proxy. PORT, HOST and DATA_DIR are configurable.
+Use an authenticated client portal instead of private links for sensitive documents.

@@ -1,0 +1,82 @@
+Krishna Alang Project — staff email notifications
+
+What happens when someone submits a form
+Contact Us (including vessel offers, yard visits, documentation and feedback) and
+marketplace quote requests are saved in the staff inbox. Their notification is
+recorded in the same SQLite transaction. Order placement, subscriptions, interest
+alerts and staff edits do not trigger these emails. A provider outage does not stop
+customers from saving requests. SQLite still needs available disk space to save them.
+
+Only the type, generated reference and staff sign-in instructions go in the message.
+A hosted site includes its staff portal link. Customer contact details, enquiry text,
+lot details and tracking secrets stay on the server. Sign in and search by reference.
+Notifications go only to the server-configured recipient. The public
+address in Site settings cannot redirect notifications. No Gmail password is needed.
+
+Enable delivery
+1. In Resend, add a domain you control, publish its required DNS records and wait for
+   verification. Create a dedicated Sending access API key restricted to that domain.
+   https://resend.com/domains
+   https://resend.com/api-keys
+2. Put these variables in your hosting secret manager. For this Mac, create a plain
+   text file named .env beside server.js, outside public/. From this folder you can
+   use "touch .env && chmod 600 .env && nano .env" in Terminal. Use one line per
+   variable as below, replacing the blank key, example sender and example recipient. Never paste a key
+   into the website, a chat, Git or an email. Keep .env out of backups shared with
+   clients and keep data/ private. Existing process environment values take priority.
+
+   EMAIL_NOTIFICATIONS=on
+   RESEND_API_KEY=
+   NOTIFICATION_FROM=alerts@your-verified-domain.example
+   NOTIFICATION_TO=contact@example.org
+
+3. Save the file. Stop the running Node process with Control-C in its Terminal window,
+   then relaunch Start Krishna Alang.command or run npm start. Restart for any future
+   changes. On a hosted site restart the service. Do not set PUBLIC_ORIGIN on the
+   local HTTP demo. On the hosted HTTPS site set it to the exact public origin
+   without a trailing slash, also used for the link in staff emails.
+4. The on switch enables genuine messages even in demo mode. Keep it off until
+   authorised to send. npm test always uses dummy data and mock delivery. For a real
+   inbox check, obtain permission first and use a single approved dummy enquiry.
+   Verify the same reference in Inbox & orders and Resend. No real test has been sent.
+
+Monitoring
+Open the request under Staff portal > Inbox & orders. Check Staff email, Attempts
+and Next retry, then refresh the inbox for updates. The private SQLite mail_events
+table and server logs record attempt numbers, codes and times, without the API key,
+provider error body or customer fields.
+- Disabled means notifications were off or configuration was incomplete. These
+  records remain in the inbox and are never automatically emailed later. Existing
+  records from before the upgrade have no notification row.
+- Queued / Sending / Retry scheduled mean the worker is handling the message.
+- Accepted means Resend returned an email ID. It does not prove inbox delivery.
+  Check the Resend dashboard or enable the optional delivery webhook below.
+- Failed may indicate a rejected sender, invalid credentials or exhausted retries.
+  Check Resend by reference before contacting staff manually. A network timeout
+  can leave the outcome unknown. No automatic resubmission of final failures.
+- Disable future sends with EMAIL_NOTIFICATIONS=off and restart. Already queued
+  messages pause while disabled and resume when enabled. Keep the server running.
+
+Optional signed delivery events
+For a public HTTPS deployment create an endpoint in https://resend.com/webhooks
+at https://YOUR-HOST/api/resend-webhook for email.delivered, email.bounced,
+email.failed, email.suppressed, email.complained and email.delivery_delayed.
+Set RESEND_WEBHOOK_SECRET to that endpoint's signing secret, then restart.
+Forward raw request bytes and svix-id, svix-timestamp and svix-signature headers.
+The receiving clock must be accurate. Unsigned, modified and stale callbacks fail.
+Delivered indicates the recipient mail server accepted the message, not that the
+recipient opened it. Localhost does not receive external callbacks.
+
+Abuse controls and retries
+Form submissions are checked server-side, with a hidden trap input, short-window
+duplicate detection, one browser submission key per form and per-sender, source
+and overall quotas. Over ten minutes up to 5 saved requests per sender, 20 per
+source and 100 total are allowed. At a reverse proxy also enforce request limits.
+TRUST_LOCAL_PROXY=yes is only for an isolated loopback proxy that strips incoming
+X-Real-IP and overwrites it with the actual source address. Otherwise leave it unset.
+Delivery uses one unique queue entry per request and an immutable Resend key and
+payload. Transient errors are retried after 30 seconds, 2 minutes, 10 minutes,
+1 hour and 4 hours, with provider cooldowns respected. Retries stop before Resend's
+24-hour key expiry. Permanent errors and bounces never trigger a resend.
+https://resend.com/docs/dashboard/emails/idempotency-keys
+https://resend.com/docs/webhooks/verify-webhooks-requests
